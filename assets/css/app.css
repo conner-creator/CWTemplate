@@ -1,0 +1,50 @@
+/* Small layer of hand-written CSS on top of Tailwind for things utilities don't cover well. */
+
+[x-cloak], .hidden-important { display: none !important; }
+
+/* Thin scrollbars, like the app's .scrollbar-v2 */
+.scrollbar-v2 { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+.scrollbar-v2::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-v2::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+/* Sidebar collapse */
+#sidebar { transition: width .2s ease; }
+#sidebar.collapsed { width: 72px; }
+#sidebar.collapsed .nav-label,
+#sidebar.collapsed .nav-section,
+#sidebar.collapsed .logo-full { display: none; }
+#sidebar.collapsed .logo-mini { display: flex; }
+#sidebar.collapsed .nav-link { justify-content: center; padding-left: 0; padding-right: 0; }
+#sidebar.collapsed #collapse-btn svg { transform: rotate(180deg); }
+
+/* Toggle switch */
+.cw-toggle { position: relative; width: 44px; height: 24px; border-radius: 999px; background: #e5e7eb; transition: background .15s; flex-shrink: 0; }
+.cw-toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .15s; }
+.cw-toggle[aria-checked="true"] { background: var(--toggle-on, #4c4ebd); }
+.cw-toggle[aria-checked="true"]::after { transform: translateX(20px); }
+.cw-toggle.green { --toggle-on: #10b981; }
+
+/* Agent card header stripes */
+.stripes { position: relative; isolation: isolate; }
+.stripes::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 2px, transparent 2px 14px); }
+
+/* Briefing items marked done */
+.is-done p { text-decoration: line-through; color: #9ca3af; }
+.is-done strong { color: #9ca3af !important; }
+
+/* Kanban drag */
+.kanban-col.drag-over { outline: 2px dashed #9798d8; outline-offset: -4px; }
+.kanban-card.dragging { opacity: .5; }
+
+/* Chat bubbles */
+.typing span { display:inline-block; width:6px; height:6px; margin:0 1px; border-radius:999px; background:#9ca3af; animation: blink 1.2s infinite; }
+.typing span:nth-child(2){ animation-delay:.2s } .typing span:nth-child(3){ animation-delay:.4s }
+@keyframes blink { 0%,80%,100%{opacity:.25} 40%{opacity:1} }
+
+/* Toast */
+.toast-enter { animation: toast-in .2s ease-out; }
+@keyframes toast-in { from { transform: translateY(8px); opacity: 0 } to { transform: none; opacity: 1 } }
+
+/* Fade for page swaps */
+.page-enter { animation: page-in .15s ease-out; }
+@keyframes page-in { from { opacity: 0 } to { opacity: 1 } }

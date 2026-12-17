@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CountingWorks PRO — Interactive Prototype</title>
+  <link rel="stylesheet" href="assets/vendor/fonts.css" />
+
+  <!-- Tailwind v4 browser build, vendored so the prototype runs offline. The production app is Tailwind v4 too. -->
+  <script src="assets/vendor/tailwindcss-browser.js"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+      --font-inter: "Inter", sans-serif;
+
+      --color-primary-lightest: #fafaff;
+      --color-primary-lighter: #e6e6f5;
+      --color-primary-light: #9798d8;
+      --color-primary-base: #4c4ebd;
+      --color-primary-dark: #363894;
+      --color-primary-darker: #21226f;
+      --color-primary-darkest: #090b2a;
+
+      --color-sidebar-primary: #212273;
+      --color-sidebar-secondary: #08084c;
+      --color-navigator: #21226f;
+      --color-brand-orange: #f69513;
+      --color-brand-orange-dark: #e08a0e;
+      --color-brand-cyan: #00aeef;
+      --color-royal: #4f46e5;
+
+      --text-11: 11px;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="font-sans antialiased text-gray-900">
+  <div id="app" class="h-screen flex overflow-hidden bg-gray-50">
+    <!-- Sidebar, topbar and page are rendered by assets/js/app.js -->
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="fixed bottom-24 right-6 z-[100] flex flex-col gap-2"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages/dashboard.js"></script>
+  <script src="assets/js/pages/get-found.js"></script>
+  <script src="assets/js/pages/max.js"></script>
+  <script src="assets/js/pages/clienthub.js"></script>
+  <script src="assets/js/pages/manage-clients.js"></script>
+  <script src="assets/js/pages/communication.js"></script>
+  <script src="assets/js/pages/marketing.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
